@@ -1,0 +1,88 @@
+{
+  "name": "forwarded-url-resolver",
+  "publisher": "aivanoff",
+  "displayName": "Forwarded URL Resolver",
+  "description": "Resolve workspace-local URLs through VS Code forwarding for Copilot agents",
+  "version": "0.0.1",
+  "packageManager": "pnpm@11.5.3",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amivanoff/forwarded-url-resolver.git"
+  },
+  "homepage": "https://github.com/amivanoff/forwarded-url-resolver#readme",
+  "bugs": {
+    "url": "https://github.com/amivanoff/forwarded-url-resolver/issues"
+  },
+  "engines": {
+    "vscode": "^1.120.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:forwarded-url-resolver.resolveForwardedUrl",
+    "onLanguageModelTool:forwarded-url-resolver_resolveForwardedUrl"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "forwarded-url-resolver.resolveForwardedUrl",
+        "title": "Forwarded URL Resolver: Resolve URL"
+      }
+    ],
+    "languageModelTools": [
+      {
+        "name": "forwarded-url-resolver_resolveForwardedUrl",
+        "tags": [
+          "workspace",
+          "web",
+          "url",
+          "forwarding"
+        ],
+        "toolReferenceName": "forwardedUrl",
+        "displayName": "Resolve Forwarded URL",
+        "userDescription": "Resolve a raw URL through VS Code forwarding",
+        "modelDescription": "Resolve a raw URL such as http://localhost:3000 through vscode.env.asExternalUri for the current VS Code window. Use this when you already know the remote-side URL and need the client-reachable forwarded URL for browser, fetch, or testing workflows.",
+        "canBeReferencedInPrompt": true,
+        "icon": "$(globe)",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The raw URL to resolve, such as http://localhost:3000 or https://127.0.0.1:8443/health."
+            }
+          },
+          "required": [
+            "url"
+          ]
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "pnpm run compile && pnpm run lint",
+    "lint": "eslint src",
+    "package": "pnpm dlx @vscode/vsce package --allow-missing-repository --no-rewrite-relative-links",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.120.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.56.1",
+    "eslint": "^9.39.3",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
